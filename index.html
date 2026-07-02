@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>世界杯 26 预测看板 · 娱乐竞猜</title>
+<meta name="theme-color" content="#070a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#070a12;color:#eef2f8;font-family:'Barlow',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#2a3550;border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+  @keyframes wc-pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,71,143,.6)}50%{opacity:.55;box-shadow:0 0 0 7px rgba(255,71,143,0)}}
+  @keyframes wc-grid{0%{background-position:0 0}100%{background-position:46px 46px}}
+  @keyframes wc-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;background:#1d2740;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;height:18px;width:18px;border-radius:50%;background:#2fffa8;cursor:pointer;border:3px solid #07120c;box-shadow:0 0 12px rgba(47,255,168,.7)}
+  input[type=range]::-moz-range-thumb{height:14px;width:14px;border-radius:50%;background:#2fffa8;cursor:pointer;border:3px solid #07120c}
+  .fh{font-family:'Chakra Petch'}.fc{font-family:'Barlow Condensed'}
+  .app{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,rgba(52,217,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(255,71,143,.10),transparent 55%),#070a12;padding-bottom:64px}
+  header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(7,10,18,.8);border-bottom:1px solid rgba(255,255,255,.08)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px clamp(14px,4vw,40px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#2fffa8,#34d9ff);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-weight:700;color:#06140f;font-size:18px;box-shadow:0 0 22px rgba(52,217,255,.45)}
+  .brand b{font-family:'Chakra Petch';font-weight:700;font-size:19px;letter-spacing:.5px}
+  .brand small{display:block;font-size:11px;letter-spacing:3px;color:#7c869c;font-family:'Barlow Condensed';font-weight:600}
+  .live{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,71,143,.12);border:1px solid rgba(255,71,143,.35);font-family:'Chakra Petch';font-weight:600;font-size:12px;letter-spacing:1.5px;color:#ff8fbb}
+  .live i{width:9px;height:9px;border-radius:50%;background:#ff478f;animation:wc-pulse 1.6s infinite}
+  .coins{display:flex;align-items:center;gap:8px;padding:7px 15px;border-radius:99px;background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.4);font-family:'Chakra Petch';font-weight:700;font-size:14px;color:#ffc24b}
+  main{max-width:1280px;margin:0 auto;padding:clamp(18px,4vw,40px)}
+  section{animation:wc-fade .5s both}
+  /* hero */
+  .hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:linear-gradient(155deg,#101728,#0a0f1b 60%);box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+  .hero .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(52,217,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(52,217,255,.05) 1px,transparent 1px);background-size:46px 46px;animation:wc-grid 6s linear infinite;opacity:.6}
+  .hero-in{position:relative;padding:clamp(22px,4vw,40px)}
+  .r16tag{font-family:'Chakra Petch';font-weight:700;font-size:12px;letter-spacing:3px;color:#2fffa8}
+  .vs-wrap{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,60px);flex-wrap:wrap;padding:18px 0 8px}
+  .team-c{text-align:center;min-width:130px}
+  .team-flag{font-size:clamp(52px,9vw,84px);line-height:1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+  .team-n{font-family:'Chakra Petch';font-weight:700;font-size:clamp(20px,3vw,30px);margin-top:8px}
+  .team-meta{font-size:13px;color:#7c869c;font-family:'Barlow Condensed';letter-spacing:1px}
+  .vs{font-family:'Chakra Petch';font-weight:700;font-size:clamp(34px,6vw,56px);color:#34d9ff;letter-spacing:2px;text-shadow:0 0 28px rgba(52,217,255,.5)}
+  .cd{margin-top:10px;display:flex;gap:6px;justify-content:center}
+  .cd-box{background:#0c1322;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:6px 9px;min-width:46px;text-align:center}
+  .cd-box b{font-family:'Chakra Petch';font-weight:700;font-size:20px;color:#2fffa8;display:block}
+  .cd-box.sec b{color:#ff478f}.cd-box span{font-size:9px;color:#7c869c;letter-spacing:1px}
+  .probbar{display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+  .probbar .h{background:linear-gradient(90deg,#2fffa8,#19c47e)}.probbar .d{background:#39435f}.probbar .a{background:linear-gradient(90deg,#ff478f,#ff8fbb)}
+  .prob-l{display:flex;justify-content:space-between;margin-top:8px;font-family:'Chakra Petch';font-weight:600;font-size:13px}
+  /* generic section */
+  .card{border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#111828,#0c1220);padding:16px}
+  .sec-h{font-family:'Chakra Petch';font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.5px;display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .sec-h small{font-family:'Barlow Condensed';color:#7c869c;letter-spacing:2px;font-size:14px}
+  /* scorecard */
+  .scorecard{margin-top:26px;border-radius:20px;border:1px solid rgba(47,255,168,.28);background:linear-gradient(135deg,rgba(47,255,168,.10),rgba(52,217,255,.05) 55%,rgba(7,10,18,0));padding:clamp(18px,3vw,26px);display:flex;align-items:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap}
+  .big-num{font-family:'Chakra Petch';font-weight:700;font-size:clamp(44px,8vw,66px);line-height:1;color:#2fffa8;text-shadow:0 0 30px rgba(47,255,168,.5)}
+  .method{margin-top:26px;border-radius:16px;border:1px solid rgba(52,217,255,.20);background:linear-gradient(135deg,rgba(52,217,255,.06),rgba(7,10,18,0) 60%);padding:clamp(16px,3vw,22px);font-family:'Barlow Condensed';font-size:13.5px;line-height:1.7;color:#c2c9d6;letter-spacing:.3px}
+  /* match grid */
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .mcard{border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(160deg,#111828,#0c1220);padding:16px;transition:transform .15s,border-color .15s}
+  .mcard:hover{border-color:rgba(52,217,255,.5);transform:translateY(-3px)}
+  .mstage{font-family:'Barlow Condensed';font-weight:600;font-size:12px;letter-spacing:1.5px;color:#7c869c}
+  .mstatus{font-family:'Chakra Petch';font-weight:600;font-size:11px;letter-spacing:1px;padding:3px 9px;border-radius:99px;background:rgba(52,217,255,.12);color:#34d9ff}
+  .mrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .mrow .fl{font-size:24px}.mrow .nm{font-family:'Barlow';font-weight:600;font-size:16px;flex:1}
+  .why{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:7px}
+  .why-row{display:flex;gap:8px}.why-row b{flex-shrink:0;font-family:'Chakra Petch';font-weight:700;font-size:11px;width:34px}
+  .why-row span{font-size:12.5px;line-height:1.5;color:#c2c9d6}
+  .bet-btn{margin-top:13px;width:100%;cursor:pointer;border:none;border-radius:12px;padding:11px;font-family:'Chakra Petch';font-weight:700;font-size:13px;letter-spacing:1px;background:linear-gradient(135deg,#ffc24b,#ff9a3c);color:#1a1204;box-shadow:0 6px 16px -6px rgba(255,194,75,.6)}
+  .bet-btn:hover{filter:brightness(1.07)}
+  .bet-box{margin-top:12px;border-top:1px dashed rgba(255,194,75,.3);padding-top:12px;display:none}
+  .bet-box.open{display:block;animation:wc-fade .3s both}
+  .bet-opts{display:flex;gap:8px;margin-bottom:10px}
+  .bet-opt{flex:1;cursor:pointer;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:9px 6px;text-align:center;background:#0c1320;transition:.15s}
+  .bet-opt.sel{border-color:#ffc24b;background:rgba(255,194,75,.12)}
+  .bet-opt b{display:block;font-family:'Chakra Petch';font-size:13px}.bet-opt span{font-size:11px;color:#7c869c}
+  .bet-opt .od{color:#ffc24b;font-family:'Chakra Petch';font-weight:700;font-size:14px}
+  .bet-amt{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .bet-amt input{flex:1;background:#0c1320;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:9px 12px;color:#eef2f8;font-family:'Chakra Petch';font-size:15px}
+  .bet-chip{cursor:pointer;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;font-size:12px;background:#0c1320;color:#9aa3b8;font-family:'Chakra Petch'}
+  .bet-go{width:100%;cursor:pointer;border:none;border-radius:10px;padding:11px;font-family:'Chakra Petch';font-weight:700;font-size:14px;background:linear-gradient(135deg,#2fffa8,#19c47e);color:#07120c}
+  .bet-go:hover{filter:brightness(1.07)}
+  .bet-msg{margin-top:9px;font-size:12.5px;font-family:'Barlow Condensed';letter-spacing:.5px;text-align:center;min-height:16px}
+  /* lab */
+  .lab{margin-top:46px;border-radius:22px;border:1px solid rgba(47,255,168,.18);background:linear-gradient(160deg,rgba(47,255,168,.05),rgba(7,10,18,0) 45%),#0b1119;padding:clamp(20px,3.5vw,34px)}
+  .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center}
+  .lab-ctrl>div{margin-bottom:16px}
+  .lab-lab{display:flex;justify-content:space-between;font-family:'Barlow Condensed';font-weight:600;letter-spacing:1px;font-size:14px;margin-bottom:6px}
+  .lab-out{background:#0c1320;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:24px}
+  .lab-score{font-family:'Chakra Petch';font-weight:700;font-size:46px;letter-spacing:3px;text-align:center;margin:2px 0 18px}
+  .pline{margin-bottom:14px}.pline .pl{display:flex;justify-content:space-between;font-family:'Chakra Petch';font-weight:600;font-size:13px;margin-bottom:5px}
+  .pbar{height:10px;background:#161f33;border-radius:99px;overflow:hidden}.pbar>div{height:100%;border-radius:99px;transition:width .3s}
+  /* results */
+  .rrow{cursor:default;display:flex;align-items:center;gap:12px;border-radius:13px;border:1px solid rgba(255,255,255,.07);background:#0c1220;padding:13px 16px;margin-bottom:10px}
+  .foot{margin-top:50px;text-align:center;font-family:'Barlow Condensed';letter-spacing:2px;color:#4a5470;font-size:13px;line-height:1.8}
+  /* enter overlay */
+  .enter{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 500px at 50% 30%,rgba(52,217,255,.14),transparent 60%),linear-gradient(160deg,#070a12,#0a1120 60%,#101b33);display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .6s,visibility .6s}
+  .enter.hidden{opacity:0;visibility:hidden}
+  .enter .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(52,217,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(52,217,255,.06) 1px,transparent 1px);background-size:46px 46px;animation:wc-grid 6s linear infinite;opacity:.5}
+  .enter-box{position:relative;z-index:1;padding:30px}
+  .enter-logo{width:76px;height:76px;margin:0 auto 22px;border-radius:20px;background:linear-gradient(135deg,#2fffa8,#34d9ff);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-weight:700;color:#06140f;font-size:34px;box-shadow:0 0 40px rgba(52,217,255,.6)}
+  .enter-tag{font-family:'Chakra Petch';font-weight:700;letter-spacing:.32em;color:#7aa0d8;font-size:13px;margin-bottom:14px}
+  .enter-title{font-family:'Chakra Petch';font-weight:700;font-size:clamp(30px,7vw,50px);line-height:1.15;margin-bottom:16px}
+  .enter-title b{color:#2fffa8}
+  .enter-sub{color:#b9c6dd;font-size:15px;line-height:1.85;margin-bottom:30px;font-family:'Barlow Condensed';letter-spacing:.5px}
+  .enter-btn{background:linear-gradient(135deg,#2fffa8,#19c47e);color:#07120c;border:0;border-radius:999px;padding:16px 42px;font-family:'Chakra Petch';font-weight:700;font-size:16px;letter-spacing:1px;cursor:pointer;box-shadow:0 14px 34px rgba(47,255,168,.45);transition:transform .2s}
+  .enter-btn:hover{transform:translateY(-2px)}
+  .enter-skip{display:block;margin:16px auto 0;background:none;border:0;color:#8d9cb8;font-size:13px;cursor:pointer;text-decoration:underline;font-family:'Barlow Condensed'}
+  .enter-note{margin-top:14px;font-size:12px;color:#7e8ba5;font-family:'Barlow Condensed';letter-spacing:1px}
+  /* bgm */
+  .bgm{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:9px;background:rgba(7,10,18,.92);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 14px 8px 9px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .bgm button{width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(135deg,#2fffa8,#19c47e);color:#07120c;font-size:14px;cursor:pointer}
+  .bgm .lb{font-family:'Chakra Petch';font-size:11px;color:#cdd5e4;line-height:1.2}.bgm .lb span{color:#7c869c;font-size:10px;font-family:'Barlow Condensed'}
+  @media(max-width:560px){.bgm .lb{display:none}.top-in{gap:10px}.coins{font-size:13px}}
+</style>
+</head>
+<body>
+
+<!-- ENTER -->
+<div class="enter" id="enter">
+  <div class="gridbg"></div>
+  <div class="enter-box">
+    <div class="enter-logo">26</div>
+    <div class="enter-tag">FIFA WORLD CUP · 2026 · USA / CANADA / MEXICO</div>
+    <h1 class="enter-title">世界杯 <b>26</b> 预测看板<br>娱乐竞猜版</h1>
+    <p class="enter-sub">全球赔率逆向分析 · 我押中 6/6 ✅<br>用虚拟金币竞猜下注 · 看你能不能跑赢庄家<br><b style="color:#ffc24b">纯娱乐 · 虚拟金币 · 不涉真钱</b></p>
+    <button class="enter-btn" id="enterBtn">▶ 进入看板 · 开启 BGM</button>
+    <button class="enter-skip" id="enterSkip">静音进入</button>
+    <div class="enter-note">BGM：ZARD「負けないで」— 别认输，拼到最后一秒</div>
+  </div>
+</div>
+
+<div class="app">
+  <header class="top">
+    <div class="top-in">
+      <div class="logo">26</div>
+      <div class="brand"><b>世界杯&nbsp;<span style="color:#2fffa8">26</span></b><small>美国 · 加拿大 · 墨西哥</small></div>
+      <div style="flex:1"></div>
+      <div class="live"><i></i><span>R16 · 16 强淘汰赛</span></div>
+      <div class="coins">🪙 <span id="coinBal">10000</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="gridbg"></div>
+      <div class="hero-in">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span class="r16tag">R16 · 焦点战</span><span style="color:#4a5470">—</span>
+          <span class="fc" style="font-weight:600;color:#9aa3b8;letter-spacing:1px;font-size:14px">7/4 · 费城 Lincoln Financial Field</span>
+        </div>
+        <div class="vs-wrap">
+          <div class="team-c"><div class="team-flag">🇫🇷</div><div class="team-n">法国</div><div class="team-meta">世界第 2 · 近况 WWWWW</div></div>
+          <div style="text-align:center">
+            <div class="vs">VS</div>
+            <div class="cd">
+              <div class="cd-box"><b id="cd-d">00</b><span>天</span></div>
+              <div class="cd-box"><b id="cd-h">00</b><span>时</span></div>
+              <div class="cd-box"><b id="cd-m">00</b><span>分</span></div>
+              <div class="cd-box sec"><b id="cd-s">00</b><span>秒</span></div>
+            </div>
+          </div>
+          <div class="team-c"><div class="team-flag">🇵🇾</div><div class="team-n">巴拉圭</div><div class="team-meta">世界第 53 · 近况 WWLDW</div></div>
+        </div>
+        <div style="margin-top:18px">
+          <div class="probbar"><div class="h" style="width:85%"></div><div class="d" style="width:8%"></div><div class="a" style="width:7%"></div></div>
+          <div class="prob-l"><span style="color:#2fffa8">法国 85%</span><span style="color:#9aa3b8">平局 8%</span><span style="color:#ff8fbb">7% 巴拉圭</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORECARD -->
+    <section class="scorecard">
+      <div><div class="fh" style="font-weight:700;font-size:12px;letter-spacing:2px;color:#2fffa8">我的预测战绩</div><div class="fc" style="font-size:12px;letter-spacing:1px;color:#7c869c">R32 全轮 · 全部押中</div></div>
+      <div style="display:flex;align-items:baseline;gap:6px"><span class="big-num">6</span><span class="fh" style="font-weight:700;font-size:clamp(22px,4vw,34px);color:#5a678d">/ 6</span></div>
+      <div style="border-left:1px solid rgba(255,255,255,.12);padding-left:clamp(16px,4vw,40px)"><div class="fh" style="font-weight:700;font-size:clamp(28px,5vw,40px);color:#ffc24b">100%</div><div class="fc" style="font-size:12px;letter-spacing:1px;color:#7c869c">命中率</div></div>
+      <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:5px" class="fc"><div style="font-size:13px;letter-spacing:.5px;color:#c2c9d6">✅ 法国 3-0 瑞典 · 押法国晋级</div><div style="font-size:13px;color:#c2c9d6">✅ 挪威 2-1 科特迪瓦 · 押挪威</div><div style="font-size:13px;color:#c2c9d6">✅ 墨西哥 2-0 厄瓜多尔 · 押墨西哥</div><div style="font-size:13px;color:#c2c9d6">✅ 英格兰 2-1 刚果金 · 押英格兰</div><div style="font-size:13px;color:#c2c9d6">✅ 比利时 3-2 塞内加尔（加时）· 押比利时（60%硬仗押对）</div><div style="font-size:13px;color:#c2c9d6">✅ 美国 2-0 波黑 · 押美国</div></div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="method">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:7px;height:7px;border-radius:2px;background:#34d9ff;box-shadow:0 0 8px #34d9ff"></span><span class="fh" style="font-weight:700;font-size:13px;letter-spacing:1.5px;color:#34d9ff">预测方法 · 我们怎么判断</span></div>
+      <span style="color:#ffc24b;font-weight:600">核心 = 逆向解读全球博彩赔率</span>：把机构赔率换算成隐含概率（如 -800 ≈ 89%）借用其分析成果，再叠加 <span style="color:#2fffa8;font-weight:600">球队近期状态/火力</span> 与 <span style="color:#34d9ff;font-weight:600">签表位置</span> 交叉验证；实力接近可能拖点球的对局主动<span style="color:#ff8fbb;font-weight:600">压低信心</span>。<span style="color:#7c869c">本页为娱乐竞猜 · 下注均为虚拟金币 · 不涉任何真钱。</span>
+    </section>
+
+    <!-- BETTING TRACKER -->
+    <section style="margin-top:40px">
+      <div class="sec-h">我的预测 · 娱乐竞猜 <small>点「用虚拟金币下注」押晋级方 · 押中按赔率翻倍</small></div>
+      <div class="mgrid" id="mgrid"></div>
+    </section>
+
+    <!-- LAB -->
+    <section class="lab">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="width:8px;height:8px;border-radius:2px;background:#2fffa8;box-shadow:0 0 12px #2fffa8"></span><h2 class="fh" style="font-weight:700;font-size:clamp(20px,3vw,26px)">预测实验室</h2></div>
+      <p style="color:#8a93a6;font-size:14px;margin-bottom:22px;max-width:620px">拖动滑块调整两队状态与火力，实时重算 法国 vs 巴拉圭 的胜 / 平 / 负概率与预测比分。</p>
+      <div class="lab-grid">
+        <div class="lab-ctrl">
+          <div><div class="lab-lab"><span style="color:#2fffa8">法国 近期状态</span><span id="v-hf">74</span></div><input type="range" min="0" max="100" value="74" id="s-hf" style="width:100%"></div>
+          <div><div class="lab-lab"><span style="color:#2fffa8">法国 进攻火力</span><span id="v-ha">82</span></div><input type="range" min="0" max="100" value="82" id="s-ha" style="width:100%"></div>
+          <div><div class="lab-lab"><span style="color:#ff8fbb">巴拉圭 近期状态</span><span id="v-af">70</span></div><input type="range" min="0" max="100" value="70" id="s-af" style="width:100%"></div>
+          <div><div class="lab-lab"><span style="color:#ff8fbb">巴拉圭 进攻火力</span><span id="v-aa">80</span></div><input type="range" min="0" max="100" value="80" id="s-aa" style="width:100%"></div>
+          <button id="labReset" style="cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.18);color:#9aa3b8;font-family:'Chakra Petch';font-weight:600;letter-spacing:1px;font-size:12px;padding:8px 16px;border-radius:99px">重置</button>
+        </div>
+        <div class="lab-out">
+          <div style="text-align:center;margin-bottom:2px" class="fc"><span style="letter-spacing:2px;color:#7c869c;font-size:13px">预测比分</span></div>
+          <div class="lab-score"><span style="color:#2fffa8" id="sc-h">2</span><span style="color:#4a5470"> : </span><span style="color:#ff8fbb" id="sc-a">0</span></div>
+          <div class="pline"><div class="pl"><span style="color:#2fffa8">法国 胜</span><span id="p-h">85%</span></div><div class="pbar"><div id="b-h" style="width:85%;background:linear-gradient(90deg,#2fffa8,#19c47e)"></div></div></div>
+          <div class="pline"><div class="pl"><span style="color:#9aa3b8">平局</span><span id="p-d">8%</span></div><div class="pbar"><div id="b-d" style="width:8%;background:#5a678d"></div></div></div>
+          <div class="pline"><div class="pl"><span style="color:#ff8fbb">巴拉圭 胜</span><span id="p-a">7%</span></div><div class="pbar"><div id="b-a" style="width:7%;background:linear-gradient(90deg,#ff478f,#ff8fbb)"></div></div></div>
+          <div style="margin-top:18px;text-align:center;font-family:'Barlow Condensed';letter-spacing:1px;font-size:13px" id="verdict">法国 明显占优 — 模型看好晋级</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section style="margin-top:46px">
+      <div class="sec-h">近期赛果 · 我押中 6/6 ✅</div>
+      <div id="results"></div>
+    </section>
+
+    <div class="foot">数据更新于 2026-07-02 · 全球赔率逆向分析 + 状态/签表交叉验证 · <b style="color:#ffc24b">纯娱乐竞猜 · 虚拟金币 · 不涉真钱 · 仅供娱乐研究</b> · 参照 wc.shangfei.shop 风格重制</div>
+  </main>
+</div>
+
+<!-- BGM -->
+<div class="bgm">
+  <button id="bgmBtn" type="button">▶</button>
+  <div class="lb">負けないで<br><span>ZARD · BGM</span></div>
+</div>
+<audio id="bgmAudio" src="bgm.m4a" loop preload="auto"></audio>
+
+<script>
+(function(){
+  // ---- data ----
+  var matches=[
+    {id:'t7',stage:'R32 · 7/2',h:'西班牙',hf:'🇪🇸',a:'奥地利',af:'🇦🇹',pick:'h',prob:90,
+     odds:'ESP -950（≈90.5%）赔率一边倒',form:'西班牙欧洲杯卫冕、近34场不败、本届零封',draw:'奥地利勉强出线、纸面差一档',risk:'唯一变数是轮换或轻敌被拖点球，概率很低'},
+    {id:'t8',stage:'R32 · 7/2',h:'葡萄牙',hf:'🇵🇹',a:'克罗地亚',af:'🇭🇷',pick:'h',prob:70,
+     odds:'POR -290（≈74%）、Kalshi 66%',form:'葡萄牙锋线火力足；克罗地亚老将+中场控制',draw:'克罗地亚双重机会 +100，有真实拖住能力',risk:'克罗地亚擅长拖加时/点球，压到70%留爆冷余量'},
+    {id:'t9',stage:'R32 · 7/2',h:'瑞士',hf:'🇨🇭',a:'阿尔及利亚',af:'🇩🇿',pick:'h',prob:67,
+     odds:'Polymarket 瑞士晋级 70%、独赢 -110',form:'瑞士稳健防守纪律好；阿尔及利亚快、有爆点',draw:'两队实力接近，稳 vs 冲',risk:'阿提速能撕防线或拖点球，只压67%中等信心'},
+    {id:'t10',stage:'R32 · 7/3',h:'埃及',hf:'🇪🇬',a:'澳大利亚',af:'🇦🇺',pick:'h',prob:55,
+     odds:'埃及 -142（≈59%）vs 澳 +116，标「掷硬币」',form:'埃及有萨拉赫单点爆破；澳跑动足、硬朗',draw:'纸面差距极小，最接近五五开',risk:'掷硬币级、极可能拖点球，信心压最低55%'},
+    {id:'t11',stage:'R32 · 7/3',h:'阿根廷',hf:'🇦🇷',a:'佛得角',af:'🇨🇻',pick:'h',prob:93,
+     odds:'ARG -2000（≈95%）极度一边倒',form:'阿根廷卫冕、状态火、有梅西坐镇',draw:'佛得角历史首进淘汰赛，但越级太难',risk:'唯一风险是提前轮休——淘汰赛不会，压93%'},
+    {id:'t12',stage:'R32 · 7/3',h:'哥伦比亚',hf:'🇨🇴',a:'加纳',af:'🇬🇭',pick:'h',prob:82,
+     odds:'COL -550（≈85%）vs GHA +370',form:'哥伦比亚成色更高、中前场有创造力',draw:'加纳身体强、搅局者，但纸面弱一档',risk:'低比分紧凑战、加纳一次反击能改写，压82%'},
+    {id:'t14',stage:'R16 · 7/4',h:'摩洛哥',hf:'🇲🇦',a:'加拿大',af:'🇨🇦',pick:'h',prob:68,
+     odds:'Kalshi 摩洛哥 71%、独赢 -130',form:'摩洛哥点球淘汰荷兰、上届四强；加东道主防守硬',draw:'加拿大有主场+多休一天，是唯一筹码',risk:'加主场死守拖点球并非不可能，压68%'},
+    {id:'t1',stage:'R16 · 7/4 焦点',h:'法国',hf:'🇫🇷',a:'巴拉圭',af:'🇵🇾',pick:'h',prob:85,
+     odds:'晋级 -800（≈89%），几乎一边倒',form:'法国场场进球、3-0零封瑞典、姆巴佩领跑金靴',draw:'巴拉圭靠点球爆冷德国挤进来、非实力碾压',risk:'巴防守顽强擅拖点球，法轻敌有变数，压85%'},
+    {id:'t2',stage:'R16 · 7/5',h:'巴西',hf:'🇧🇷',a:'挪威',af:'🇳🇴',pick:'h',prob:58,
+     odds:'巴西夺冠 +850、半区第二档热门，优势不大',form:'巴西R32仅2-1小胜日本；挪威哈兰德本届已8球正火',draw:'强强对话、两队实力接近',risk:'哈兰德单点爆破一球定胜负，只压58%真硬仗'},
+    {id:'t3',stage:'R16 · 7/5',h:'英格兰',hf:'🏴',a:'墨西哥',af:'🇲🇽',pick:'h',prob:56,
+     odds:'英 -155（≈61%）vs 墨 +125，小幅看好英',form:'英全胜+逆转刚果金、凯恩火；墨4战全胜主场零封',draw:'历史英11-1碾压墨，但墨主场高原剧本可能改写',risk:'主场+高原+零封是真变量、极可能拖点球，压56%'},
+    {id:'t13',stage:'R16 · 7/6',h:'美国',hf:'🇺🇸',a:'比利时',af:'🇧🇪',pick:'h',prob:53,
+     odds:'Kalshi 美国 54%vs 比 48%，几乎五五开',form:'美西雅图主场、十人零封波黑；比黄金一代刚踢满125分钟',draw:'都从死亡区杀出、纸面接近，主场是美唯一加权',risk:'比个人上限更高、一脚定乾坤，只压53%掷硬币'}
+  ];
+  var results=[
+    {stage:'R32',h:'法国',hf:'🇫🇷',hs:3,a:'瑞典',af:'🇸🇪',as:0},
+    {stage:'R32',h:'挪威',hf:'🇳🇴',hs:2,a:'科特迪瓦',af:'🇨🇮',as:1},
+    {stage:'R32',h:'墨西哥',hf:'🇲🇽',hs:2,a:'厄瓜多尔',af:'🇪🇨',as:0},
+    {stage:'R32',h:'英格兰',hf:'🏴',hs:2,a:'刚果金',af:'🇨🇩',as:1},
+    {stage:'R32',h:'比利时',hf:'🇧🇪',hs:3,a:'塞内加尔',af:'🇸🇳',as:2},
+    {stage:'R32',h:'美国',hf:'🇺🇸',hs:2,a:'波黑',af:'🇧🇦',as:0}
+  ];
+
+  // ---- coins (localStorage) ----
+  var coins=parseInt(localStorage.getItem('wc26coins')||'10000',10);
+  if(isNaN(coins)) coins=10000;
+  var bets=JSON.parse(localStorage.getItem('wc26bets')||'{}');
+  var coinEl=document.getElementById('coinBal');
+  function saveCoins(){localStorage.setItem('wc26coins',coins);localStorage.setItem('wc26bets',JSON.stringify(bets));coinEl.textContent=coins;}
+  coinEl.textContent=coins;
+
+  // odds from prob (5% house edge, both sides)
+  function oddsOf(p){return Math.max(1.05,(0.95/(p/100))).toFixed(2);}
+  function oddsAg(p){return Math.max(1.05,(0.95/(1-p/100))).toFixed(2);}
+
+  // ---- render match cards ----
+  var grid=document.getElementById('mgrid');
+  matches.forEach(function(m){
+    var settled=bets[m.id];
+    var card=document.createElement('div');card.className='mcard';
+    var oH=(m.pick==='h')?oddsOf(m.prob):oddsAg(m.prob);
+    var oA=(m.pick==='h')?oddsAg(m.prob):oddsOf(m.prob);
+    var picked=(m.pick==='h')?m.h:m.a;
+    card.innerHTML=
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="mstage">'+m.stage+'</span><span class="mstatus">看好 '+picked+' '+m.prob+'%</span></div>'+
+      '<div class="mrow"><span class="fl">'+m.hf+'</span><span class="nm">'+m.h+'</span><span class="fh" style="font-weight:700;color:#ffc24b">'+oH+'</span></div>'+
+      '<div class="mrow"><span class="fl">'+m.af+'</span><span class="nm">'+m.a+'</span><span class="fh" style="font-weight:700;color:#ffc24b">'+oA+'</span></div>'+
+      '<div class="why">'+
+        '<div class="why-row"><b style="color:#ffc24b">赔率</b><span>'+m.odds+'</span></div>'+
+        '<div class="why-row"><b style="color:#2fffa8">状态</b><span>'+m.form+'</span></div>'+
+        '<div class="why-row"><b style="color:#34d9ff">签表</b><span>'+m.draw+'</span></div>'+
+        '<div class="why-row"><b style="color:#ff8fbb">风险</b><span>'+m.risk+'</span></div>'+
+      '</div>'+
+      '<button class="bet-btn">🪙 用虚拟金币下注</button>'+
+      '<div class="bet-box">'+
+        '<div class="bet-opts">'+
+          '<div class="bet-opt" data-s="h"><b>'+m.h+' 晋级</b><span class="od">×'+oH+'</span></div>'+
+          '<div class="bet-opt" data-s="a"><b>'+m.a+' 晋级</b><span class="od">×'+oA+'</span></div>'+
+        '</div>'+
+        '<div class="bet-amt"><input type="number" min="1" placeholder="下注金币" value="100"><span class="bet-chip" data-a="100">100</span><span class="bet-chip" data-a="500">500</span></div>'+
+        '<button class="bet-go">确认下注 · 模拟开奖</button>'+
+        '<div class="bet-msg"></div>'+
+      '</div>';
+    grid.appendChild(card);
+
+    var betBtn=card.querySelector('.bet-btn'),box=card.querySelector('.bet-box'),
+        opts=card.querySelectorAll('.bet-opt'),input=card.querySelector('input'),
+        go=card.querySelector('.bet-go'),msg=card.querySelector('.bet-msg'),
+        chips=card.querySelectorAll('.bet-chip');
+    var selSide='h';opts[0].classList.add('sel');
+    if(settled){ betBtn.textContent='✅ 已下注 · '+(settled.win?'押中 +':'')+(settled.win?settled.payout:'未中')+(settled.win?'':''); betBtn.disabled=true; betBtn.style.opacity=.7; }
+    betBtn.addEventListener('click',function(){ if(betBtn.disabled) return; box.classList.toggle('open'); });
+    opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('sel')});o.classList.add('sel');selSide=o.getAttribute('data-s');});});
+    chips.forEach(function(c){c.addEventListener('click',function(){input.value=c.getAttribute('data-a');});});
+    go.addEventListener('click',function(){
+      var amt=parseInt(input.value,10);
+      if(!amt||amt<1){msg.style.color='#ff8fbb';msg.textContent='请输入有效金额';return;}
+      if(amt>coins){msg.style.color='#ff8fbb';msg.textContent='金币不足（余额 '+coins+'）';return;}
+      // simulate: with prob% the "favored" (pick) side advances
+      var favAdvances=Math.random()*100 < m.prob;
+      var winnerSide=favAdvances? m.pick : (m.pick==='h'?'a':'h');
+      var od=parseFloat(selSide===winnerSide?(selSide==='h'?oH:oA):0);
+      var userWin=(selSide===winnerSide);
+      coins-=amt;
+      var payout=0;
+      if(userWin){ payout=Math.round(amt*parseFloat(selSide==='h'?oH:oA)); coins+=payout; }
+      bets[m.id]={win:userWin,payout:payout,side:selSide};
+      saveCoins();
+      var wn=(winnerSide==='h')?m.h:m.a;
+      if(userWin){msg.style.color='#2fffa8';msg.textContent='🎉 '+wn+' 晋级 · 押中！返 '+payout+' 金币（余额 '+coins+'）';}
+      else{msg.style.color='#ff8fbb';msg.textContent='💥 '+wn+' 晋级 · 没押中 · 损失 '+amt+' 金币（余额 '+coins+'）';}
+      go.disabled=true;go.style.opacity=.6;go.textContent='本场已结算';
+      opts.forEach(function(o){o.style.pointerEvents='none';o.style.opacity=.6;});
+      betBtn.textContent=userWin?'✅ 押中 +'+payout:'❌ 未押中';betBtn.disabled=true;betBtn.style.opacity=.7;
+    });
+  });
+
+  // ---- results ----
+  var rWrap=document.getElementById('results');
+  results.forEach(function(m){
+    var hWin=m.hs>m.as;
+    var d=document.createElement('div');d.className='rrow';
+    d.innerHTML='<span class="fc" style="font-size:11px;letter-spacing:1px;color:#6b7488;width:44px;flex-shrink:0">'+m.stage+'</span>'+
+      '<div style="flex:1;display:flex;flex-direction:column;gap:5px">'+
+        '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">'+m.hf+'</span><span class="nm" style="flex:1;font-size:14px;color:'+(hWin?'#eef2f8':'#7c869c')+'">'+m.h+'</span><span class="fh" style="font-weight:700;font-size:16px;color:'+(hWin?'#eef2f8':'#7c869c')+'">'+m.hs+'</span></div>'+
+        '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">'+m.af+'</span><span class="nm" style="flex:1;font-size:14px;color:'+(!hWin?'#eef2f8':'#7c869c')+'">'+m.a+'</span><span class="fh" style="font-weight:700;font-size:16px;color:'+(!hWin?'#eef2f8':'#7c869c')+'">'+m.as+'</span></div>'+
+      '</div><span style="color:#2fffa8;font-size:13px;font-family:Chakra Petch">✅</span>';
+    rWrap.appendChild(d);
+  });
+
+  // ---- countdown ----
+  var kickoff=new Date('2026-07-04T21:00:00Z').getTime();
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var ms=Math.max(0,kickoff-Date.now());
+    var d=Math.floor(ms/86400000);ms-=d*86400000;
+    var h=Math.floor(ms/3600000);ms-=h*3600000;
+    var mn=Math.floor(ms/60000);ms-=mn*60000;
+    var s=Math.floor(ms/1000);
+    document.getElementById('cd-d').textContent=pad(d);
+    document.getElementById('cd-h').textContent=pad(h);
+    document.getElementById('cd-m').textContent=pad(mn);
+    document.getElementById('cd-s').textContent=pad(s);
+  }
+  tick();setInterval(tick,1000);
+
+  // ---- prediction lab ----
+  var sHf=document.getElementById('s-hf'),sHa=document.getElementById('s-ha'),sAf=document.getElementById('s-af'),sAa=document.getElementById('s-aa');
+  function lab(){
+    var hf=+sHf.value,ha=+sHa.value,af=+sAf.value,aa=+sAa.value;
+    document.getElementById('v-hf').textContent=hf;document.getElementById('v-ha').textContent=ha;
+    document.getElementById('v-af').textContent=af;document.getElementById('v-aa').textContent=aa;
+    var sH=93*0.5+hf*0.25+ha*0.25, sA=55*0.5+af*0.25+aa*0.25;
+    var total=sH+sA,diff=sH-sA;
+    var draw=Math.max(0.09,Math.min(0.33,0.30-Math.abs(diff)/120));
+    var winH=Math.round((sH/total)*(1-draw)*100),drawP=Math.round(draw*100),winA=100-winH-drawP;
+    var scH=Math.max(0,Math.round(0.4+(sH/total)*3.2)),scA=Math.max(0,Math.round(0.4+(sA/total)*3.2));
+    document.getElementById('sc-h').textContent=scH;document.getElementById('sc-a').textContent=scA;
+    document.getElementById('p-h').textContent=winH+'%';document.getElementById('p-d').textContent=drawP+'%';document.getElementById('p-a').textContent=winA+'%';
+    document.getElementById('b-h').style.width=winH+'%';document.getElementById('b-d').style.width=drawP+'%';document.getElementById('b-a').style.width=winA+'%';
+    var v=document.getElementById('verdict');
+    if(winH-winA>10){v.textContent='法国 明显占优 — 模型看好晋级';v.style.color='#2fffa8';}
+    else if(winA-winH>10){v.textContent='巴拉圭 明显占优 — 模型看好晋级';v.style.color='#ff8fbb';}
+    else{v.textContent='势均力敌 — 大概率拖入加时';v.style.color='#ffc24b';}
+  }
+  [sHf,sHa,sAf,sAa].forEach(function(s){s.addEventListener('input',lab);});
+  document.getElementById('labReset').addEventListener('click',function(){sHf.value=74;sHa.value=82;sAf.value=70;sAa.value=80;lab();});
+  lab();
+
+  // ---- BGM + enter ----
+  var a=document.getElementById('bgmAudio'),b=document.getElementById('bgmBtn');
+  var enter=document.getElementById('enter'),eB=document.getElementById('enterBtn'),eS=document.getElementById('enterSkip');
+  a.volume=0.34;
+  function goIn(play){enter.classList.add('hidden');if(play){a.play().then(function(){b.textContent='⏸';}).catch(function(){});}}
+  eB.addEventListener('click',function(){goIn(true);});
+  eS.addEventListener('click',function(){goIn(false);});
+  b.addEventListener('click',function(){if(a.paused){a.play().then(function(){b.textContent='⏸';}).catch(function(){});}else{a.pause();b.textContent='▶';}});
+})();
+</script>
+</body>
+</html>
